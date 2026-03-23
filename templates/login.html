@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<title>Kirish sahifasi</title>
+	<link rel="stylesheet" type="text/css" href="{% static 'login.css' %}">
+	<style>
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Kirish</h1>
+		<form method="POST">
+			{% csrf_token %}
+			<label for="username">Foydalanuvchi nomini kiriting:</label>
+			<input type="text" name="username" id="username" placeholder="Foydalanuvchi nomi">
+			<label for="password">Parolni kiriting:</label>
+			<input type="password" name="password" id="password" placeholder="Parol">
+			<button>Kirish</button>
+			{% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+			<a href="{% url 'register' %}">Ro'yxatdan  o'tish</a>
+		</form>
+	</div>
+</body>
+</html>

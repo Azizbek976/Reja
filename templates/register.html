@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<title>Registratsiya</title>
+	<link rel="stylesheet" type="text/css" href="{% static 'register.css' %}">
+	<style>
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Ro'yxatdan o'tish</h1>
+		<form method="POST">
+			{% csrf_token %}
+			<label for="username">Foydalanuvchi nomi:</label>
+			<input type="text" name="username" id="username" placeholder="Foydalanuvchi nomini kiriting">
+			<label for="password">Parolni kiriting:</label>
+			<input type="password" name="password" id="password" placeholder="Parol">
+			<label for="password1">Parolni qayta kiriting:</label>
+			<input type="password" name="repassword" id="password1" placeholder="Parol">
+			{% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+			<button>Tasdiqlash</button>
+			<a href="{% url 'login' %}">Tizimga kirish</a>
+		</form>
+	</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

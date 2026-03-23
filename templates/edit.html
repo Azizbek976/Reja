@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+  <head>
+    <title>Edit Task</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'edit.css' %}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>O'zgartirish oynasi</h1>
+      <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="task-name">Topshiriq nomi</label>
+          <input type="text" value= '{{ task.title }}' name = 'title' id="task-name" placeholder="Topshiriqni yozing">
+          <label for="deadline">Muddat (kun.oy.yil)</label>
+          <input type="date" value="{{ task.deadline }}" name="deadline" id="deadline">
+          <label for="task-details">Batafsil</label>
+          <input type="text" value= '{{ task.details }}' name = 'details' id="task-details" placeholder="Batafsil ma'lumot kirting">
+        </div>
+        <div class="form-group">
+          <label for="status">Holati</label>
+          <select id="status" name='status'>
+            <option {% if task.status == 'Yangi' %}selected{% endif %}>Yangi</option>
+            <option {% if task.status == 'Jarayonda' %}selected{% endif %}>Jarayonda</option>
+            <option {% if task.status == 'Bajarildi' %}selected{% endif %}>Bajarildi</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Saqlash</button>
+        <a href="{% url 'home' %}" class="btn cancel" style="text-decoration: none;">Bekor qilish</a>
+      </form>
+    </div>
+  </body>
+</html> 

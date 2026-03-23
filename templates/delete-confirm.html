@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazifani o'chirish</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'delete-confirm.css' %}">
+</head>
+<body>
+    <div class="delete-container">
+        <div class="delete-card">
+            <!-- Sarlavha -->
+            <div class="delete-header">
+                <h1>🗑️ Vazifani o'chirish</h1>
+                <p class="warning-text">⚠️ Ochirilgan ma'lumotlarni tiklash imkonsiz</p>
+            </div>
+
+            <!-- Vazifa ma'lumotlari -->
+            <div class="task-info">
+                <div class="info-row">
+                    <span class="info-label">Vazifa:</span>
+                    <span class="info-value">{{ task.title }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Batafsil:</span>
+                    <span class="info-value">{{ task.details|default:"-" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Holati:</span>
+                    <span class="status-badge
+                        {% if task.status == 'Yangi' %}status-new
+                        {% elif task.status == 'Jarayonda' %}status-process
+                        {% elif task.status == 'Bajarildi' %}status-done
+                        {% endif %}">
+                        {{ task.status }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tugmalar - TO'G'RILANGAN -->
+            <div class="action-buttons">
+                <!-- O'chirish tugmasi - btn-delete-confirm klassi bilan -->
+                <a href="{% url 'delete' task.id %}" class="btn-delete-confirm">
+                    <span class="btn-icon">🗑️</span>
+                    O'chirish
+                </a>
+
+                <!-- Bekor qilish tugmasi - btn-cancel klassi bilan -->
+                <a href="{% url 'home' %}" class="btn-cancel">
+                    <span class="btn-icon">❌</span>
+                    Bekor qilish
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

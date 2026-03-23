@@ -1,0 +1,496 @@
+/* delete-confirm.css - Liquid Glass (Suyuq Shisha) Dizayn */
+/* O'chirishni tasdiqlash sahifasi uchun */
+
+/* ==================== GLOBAL VARIABLAR ==================== */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: rgba(31, 38, 135, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.8);
+
+    --primary: #7c8ef8;
+    --primary-light: #9bafff;
+    --primary-dark: #5e72e4;
+    --danger: #f87171;
+    --danger-dark: #dc2626;
+    --danger-light: #fecaca;
+    --warning: #fbbf24;
+    --success: #4ade80;
+
+    --bg-gradient: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 50%, #fbcfe8 100%);
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-xl: 36px;
+
+    --blur-amount: 8px;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ==================== RESET VA ASOSIY STILLAR ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+/* Background animation */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(165, 180, 252, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(196, 181, 253, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 40% 80%, rgba(251, 207, 232, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+    animation: liquidMove 20s ease-in-out infinite;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    pointer-events: none;
+    animation: rotateGlow 30s linear infinite;
+    z-index: 0;
+}
+
+@keyframes liquidMove {
+    0%, 100% {
+        transform: translate(0%, 0%) scale(1);
+        opacity: 0.5;
+    }
+    33% {
+        transform: translate(5%, -5%) scale(1.03);
+        opacity: 0.7;
+    }
+    66% {
+        transform: translate(-5%, 5%) scale(0.98);
+        opacity: 0.6;
+    }
+}
+
+@keyframes rotateGlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== DELETE CONTAINER ==================== */
+.delete-container {
+    max-width: 550px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    animation: containerFadeIn 0.6s ease-out;
+}
+
+@keyframes containerFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== DELETE CARD ==================== */
+.delete-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-amount));
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 var(--glass-shadow);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Card reflection effect */
+.delete-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: glassReflection 8s ease-in-out infinite;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+@keyframes glassReflection {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ==================== HEADER ==================== */
+.delete-header {
+    text-align: center;
+    padding: 40px 40px 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 100%);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.delete-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #dc2626 0%, #f87171 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.warning-text {
+    font-size: 13px;
+    color: var(--danger-dark);
+    background: rgba(248, 113, 113, 0.2);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 40px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+/* ==================== TASK INFO ==================== */
+.task-info {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding: 8px 0;
+}
+
+.info-row:last-child {
+    margin-bottom: 0;
+}
+
+.info-label {
+    min-width: 80px;
+    font-weight: 600;
+    color: #1e1b4b;
+    font-size: 14px;
+}
+
+.info-value {
+    color: #4c1d95;
+    font-size: 14px;
+    flex: 1;
+    word-break: break-word;
+}
+
+/* Status badge */
+.status-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-new {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #dc2626;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+}
+
+.status-process {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #d97706;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
+}
+
+.status-done {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #059669;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
+}
+
+/* ==================== ACTION BUTTONS ==================== */
+.action-buttons {
+    padding: 28px 32px 40px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+/* Delete button */
+.btn-delete-confirm {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f87171, #dc2626);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-delete-confirm::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-delete-confirm:hover::before {
+    left: 100%;
+}
+
+.btn-delete-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+}
+
+.btn-delete-confirm:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    font-size: 18px;
+}
+
+/* Cancel button */
+.btn-cancel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e1b4b;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+}
+
+.btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    border-color: var(--primary-light);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-cancel:active {
+    transform: translateY(0);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .delete-container {
+        max-width: 100%;
+    }
+
+    .delete-header {
+        padding: 28px 24px 16px;
+    }
+
+    .delete-header h1 {
+        font-size: 24px;
+    }
+
+    .warning-text {
+        font-size: 12px;
+    }
+
+    .task-info {
+        padding: 20px 24px;
+    }
+
+    .info-row {
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .info-label {
+        min-width: auto;
+    }
+
+    .action-buttons {
+        padding: 20px 24px 32px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn-delete-confirm,
+    .btn-cancel {
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .delete-header {
+        padding: 24px 20px 14px;
+    }
+
+    .delete-header h1 {
+        font-size: 20px;
+    }
+
+    .task-info {
+        padding: 16px 20px;
+    }
+
+    .info-label,
+    .info-value {
+        font-size: 13px;
+    }
+
+    .action-buttons {
+        padding: 16px 20px 28px;
+    }
+
+    .btn-delete-confirm,
+    .btn-cancel {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .btn-icon {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .delete-header {
+        padding: 20px 16px 12px;
+    }
+
+    .delete-header h1 {
+        font-size: 18px;
+    }
+
+    .warning-text {
+        font-size: 11px;
+    }
+
+    .task-info {
+        padding: 14px 16px;
+    }
+
+    .info-row {
+        margin-bottom: 12px;
+    }
+
+    .action-buttons {
+        padding: 14px 16px 24px;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(124, 142, 248, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-3px);
+    }
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+/* Shake animation for delete button on hover */
+.btn-delete-confirm:hover {
+    animation: shake 0.3s ease-in-out;
+}

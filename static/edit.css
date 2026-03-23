@@ -1,0 +1,552 @@
+/* edit.css - Liquid Glass (Suyuq Shisha) Dizayn */
+/* O'zgartirish oynasi uchun - deadline qo'shilgan */
+/* Status ranglari: Yangi - qizil, Jarayonda - sariq, Bajarildi - yashil */
+/* Tanlanmagan holatda o'z rangida, tanlanganda oq rang */
+
+/* ==================== GLOBAL VARIABLAR ==================== */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: rgba(31, 38, 135, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.8);
+
+    --primary: #7c8ef8;
+    --primary-light: #9bafff;
+    --primary-dark: #5e72e4;
+
+    /* Status ranglari */
+    --status-new: #dc2626;
+    --status-progress: #eab308;
+    --status-done: #22c55e;
+
+    --bg-gradient: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 50%, #fbcfe8 100%);
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-xl: 36px;
+
+    --blur-amount: 8px;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==================== RESET VA ASOSIY STILLAR ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+/* Background animation */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(165, 180, 252, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(196, 181, 253, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 40% 80%, rgba(251, 207, 232, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+    animation: liquidMove 20s ease-in-out infinite;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    pointer-events: none;
+    animation: rotateGlow 30s linear infinite;
+    z-index: 0;
+}
+
+@keyframes liquidMove {
+    0%, 100% {
+        transform: translate(0%, 0%) scale(1);
+        opacity: 0.5;
+    }
+    33% {
+        transform: translate(5%, -5%) scale(1.03);
+        opacity: 0.7;
+    }
+    66% {
+        transform: translate(-5%, 5%) scale(0.98);
+        opacity: 0.6;
+    }
+}
+
+@keyframes rotateGlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== KONTAYNER ==================== */
+.container {
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-amount));
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 var(--glass-shadow);
+    overflow: hidden;
+    animation: glassFadeIn 0.6s ease-out;
+}
+
+@keyframes glassFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Container reflection effect */
+.container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: glassReflection 8s ease-in-out infinite;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+@keyframes glassReflection {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ==================== HEADER ==================== */
+.container h1 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    padding: 40px 40px 20px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+    border-bottom: 1px solid var(--glass-border);
+    margin: 0;
+}
+
+/* ==================== FORMA ==================== */
+.container form {
+    padding: 32px 40px 40px;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 24px;
+}
+
+/* Label */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e1b4b;
+    margin-bottom: 8px;
+}
+
+/* ========== INPUT TURLARI ========== */
+/* Text input */
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-family: inherit;
+    color: #1e1b4b;
+    transition: var(--transition-smooth);
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Date input - DEADLINE UCHUN */
+input[type="date"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-family: inherit;
+    color: #1e1b4b;
+    transition: var(--transition-smooth);
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Date input kalendar ikonkasi */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background: rgba(124, 142, 248, 0.3);
+    border-radius: 8px;
+    padding: 6px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    background: rgba(124, 142, 248, 0.6);
+    transform: scale(1.05);
+}
+
+/* Select input */
+select {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-family: inherit;
+    color: #1e1b4b;
+    transition: var(--transition-smooth);
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%234c1d95' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 20px;
+}
+
+/* ==================== STATUS RANGLARI - SELECT OPTIONLAR ==================== */
+/* Har bir option O'Z RANGIDA (tanlanmagan holatda) */
+
+/* Yangi - QIZIL (tanlanmagan holatda) */
+select option[value="Yangi"] {
+    background: #dc2626 !important;
+    color: white !important;
+}
+
+/* Jarayonda - SARIQ (tanlanmagan holatda) */
+select option[value="Jarayonda"] {
+    background: #eab308 !important;
+    color: #1e1b4b !important;
+}
+
+/* Bajarildi - YASHIL (tanlanmagan holatda) */
+select option[value="Bajarildi"] {
+    background: #22c55e !important;
+    color: white !important;
+}
+
+/* ========== TANLANGANDA (SELECTED) FAQAT OQ RANG ========== */
+/* Tanlangan option - faqat tanlanganda oq rang (ko'k fon) */
+select option:checked {
+    background: var(--primary) !important;
+    color: white !important;
+    box-shadow: 0 0 10px rgba(124, 142, 248, 0.5);
+}
+
+/* Select fokusda bo'lganda tanlangan option */
+select:focus option:checked {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+/* Hover effekti - ustiga kelganda biroz ochroq bo'ladi */
+select option:hover {
+    filter: brightness(0.95);
+    cursor: pointer;
+}
+
+/* Dropdown ochilganda optionlar umumiy stili */
+select optgroup, select option {
+    padding: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Placeholder */
+input[type="text"]::placeholder,
+input[type="date"]::placeholder {
+    color: rgba(30, 27, 75, 0.4);
+    font-size: 14px;
+}
+
+/* Focus effect - barcha inputlar uchun */
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 4px rgba(124, 142, 248, 0.15);
+    transform: scale(1.01);
+}
+
+/* Hover effect */
+input[type="text"]:hover,
+input[type="date"]:hover,
+select:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Buttons container */
+.container form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Button styles */
+.btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-family: inherit;
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Save button */
+button[type="submit"].btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border: none;
+    color: white;
+    margin-top: 8px;
+}
+
+button[type="submit"].btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+button[type="submit"].btn:hover::before {
+    left: 100%;
+}
+
+button[type="submit"].btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(124, 142, 248, 0.4);
+}
+
+button[type="submit"].btn:active {
+    transform: translateY(0);
+}
+
+/* Cancel button */
+.btn.cancel {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #1e1b4b;
+    display: inline-block;
+    margin-top: 0;
+}
+
+.btn.cancel:hover {
+    background: rgba(248, 113, 113, 0.8);
+    border-color: transparent;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(248, 113, 113, 0.3);
+}
+
+.btn.cancel:active {
+    transform: translateY(0);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 650px) {
+    body {
+        padding: 16px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .container h1 {
+        font-size: 26px;
+        padding: 30px 24px 18px;
+    }
+
+    .container form {
+        padding: 24px 28px 32px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    label {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .btn {
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container h1 {
+        font-size: 22px;
+        padding: 24px 20px 16px;
+    }
+
+    .container form {
+        padding: 20px 24px 28px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    label {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .container h1 {
+        font-size: 20px;
+        padding: 20px 16px 14px;
+    }
+
+    .container form {
+        padding: 16px 20px 24px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(124, 142, 248, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Focus animation for inputs */
+input:focus, select:focus {
+    animation: pulse 0.3s ease;
+}

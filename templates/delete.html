@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Vazifani o'chirish</title>
+    <link rel="stylesheet" href="{% static 'delete.css' %}">
+</head>
+<body>
+<div class="container">
+    <h2>Vazifani o'chirish</h2>
+    <p>Haqiqatan ham ushbu vazifani o'chirmoqchimisiz?</p>
+    <div class="task-info">
+        <strong>Vazifa:</strong> {{ task.title }} <br>
+        <strong>Batafsil:</strong> {{ task.details }} <br>
+        <strong>Holati:</strong> {{ task.status }}
+    </div>
+    <a href="{% url 'delete' task.id %}">O'chirish</a>
+    <a href="{% url 'home' %}" class="btn-cancel">Bekor qilish</a>
+</div>
+</body>
+</html>

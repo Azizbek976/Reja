@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+  <head>
+    <title>Rejalar sayti</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'index.css' %}">
+  </head>
+  <body>
+    <div class="container">
+        <div class="head">
+            <h1>Rejalar ro'yxati</h1>
+            <div style="display: flex; align-items: center;">
+                <a href="https://t.me/turgunbayev04">Dasturchi bilan bog'lanish</a>
+                <h3>Foydalanuvchi nomi : {{ request.user }}</h3>
+                <a href="{% url 'logout' %}" style="text-decoration: none; color: red;">Tizimdan chiqish</a>
+            </div>
+      </div>
+
+      <div class="task-add">
+        <form id="task-form" method="POST">
+            {% csrf_token %}
+            <div class="form1">
+              <input type="text" name="title" placeholder="Topshiriq qo'shish" required>
+              <input type="date" name="deadline"><select name="status">
+                <option class="opt">Yangi</option>
+                <option class="opt">Jarayonda</option>
+                <option class="opt">Bajarildi</option>
+              </select>
+            </div>
+            <div class="form">
+              <input type="text" name="details" placeholder="Batafsil">
+              <button type="submit" class="btn">Qo'shish</button>
+            </div>
+          </form>
+      </div>
+      <hr style="margin: 10px 5px;">
+        {% for task in tasks %}
+      <div class="task">
+        <ul id="task-list">
+          <li>
+              <div>
+                  {{ task.title }}
+              </div>
+              <div>
+                    <input type="text" value="{{ task.status }}" readonly
+                    {% if task.status == "Yangi" %} style="color : black ; background-color: red ; text-align: center;"
+                    {% elif task.status == "Jarayonda" %} style="color : black ; background-color: yellow ; text-align: center;"
+                    {% elif task.status == "Bajarildi" %} style="color : black ; background-color: green ; text-align: center;"
+                    {% endif %}
+                    >
+                    <input type="date" value="{{ task.deadline|date:'Y-m-d' }}" readonly>
+                    <button type="submit" class="edit"><a href="{% url 'edit' task.id %}">O'zgartirish</a></button>
+                    <button type="submit" class="delete"><a href="{% url 'delete-confirm' task.id %}">O'chirish</a></button>
+              </div>
+          </li>
+        </ul>
+          {% if task.details %}
+        <ul class="details">{{ task.details }}
+        {% endif %}
+        </ul>
+      </div>
+        {% endfor %}
+    </div>
+  </body>
+</html>
